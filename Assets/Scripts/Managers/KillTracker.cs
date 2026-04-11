@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Tracks total enemy kills. At each killThreshold milestone, spawns
-/// an InversionCollectible at the position of the enemy that triggered the threshold.
-/// </summary>
 public class KillTracker : MonoBehaviour
 {
     public static KillTracker Instance { get; private set; }
@@ -18,7 +14,6 @@ public class KillTracker : MonoBehaviour
     private int totalKills = 0;
     private int killsSinceLastSpawn = 0;
 
-    // Tracks the last known death position so we can spawn the collectible there
     private Vector3 lastDeathPosition;
 
     private void Awake()
@@ -39,7 +34,6 @@ public class KillTracker : MonoBehaviour
 
     private void HandleEnemyKilled(BaseEnemy enemy)
     {
-        // Don't count kills that happen while inversion is already active
         if (InversionManager.Instance != null && InversionManager.Instance.IsInverted)
             return;
 

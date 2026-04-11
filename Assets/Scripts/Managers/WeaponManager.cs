@@ -25,11 +25,9 @@ public class WeaponManager : MonoBehaviour
         if (currentWeapon != null && currentWeapon != defaultRevolver)
         {
             currentWeapon.gameObject.SetActive(false);
-            // In a complete game, we might unparent the weapon and enable its pickup collider here to drop it on the ground
         }
         else if (currentWeapon == defaultRevolver)
         {
-            // Just disable the revolver as it functions as a permanent fallback
             currentWeapon.gameObject.SetActive(false);
         }
 

@@ -5,9 +5,7 @@ using UnityEngine.Pool;
 
 public class WaveManager : MonoBehaviour
 {
-    // Fired whenever an enemy is pulled from the pool and placed in the world
     public static event System.Action<EnemyAI> OnEnemySpawned;
-    // Fired just before an enemy is returned to the pool (death or despawn)
     public static event System.Action<EnemyAI> OnEnemyDespawned;
 
     [Header("Wave Sequences")]
@@ -86,7 +84,6 @@ public class WaveManager : MonoBehaviour
     {
         if (wave.allowedEnemies.Count == 0) return;
 
-        // Calculate Random Weighted Enemy Type
         int totalWeight = 0;
         foreach (var pool in wave.allowedEnemies) totalWeight += pool.weight;
         
@@ -105,21 +102,17 @@ public class WaveManager : MonoBehaviour
 
         if (selectedPrefab == null) return;
 
-        // Pick Valid Spawn Point far from player
         Transform spawnPoint = GetValidSpawnPoint();
         if (spawnPoint == null) return; 
 
-        // Get or Create Object Pool for this specific Prefab
         int prefabId = selectedPrefab.gameObject.GetInstanceID();
         if (!enemyPools.ContainsKey(prefabId))
         {
             InitializePoolForPrefab(selectedPrefab, prefabId);
         }
 
-        // Withdraw from pool — note: actionOnGet does NOT activate the object yet
         BaseEnemy enemy = enemyPools[prefabId].Get();
 
-        // Position and warp BEFORE activating so the NavMeshAgent doesn't fight us
         enemy.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
         UnityEngine.AI.NavMeshAgent agent = enemy.GetComponent<UnityEngine.AI.NavMeshAgent>();
         if (agent != null)
@@ -127,11 +120,9 @@ public class WaveManager : MonoBehaviour
         
         enemy.gameObject.SetActive(true);
 
-        // Notify InversionManager (and any other listeners) that a new enemy is live
         EnemyAI ai = enemy.GetComponent<EnemyAI>();
         if (ai != null) OnEnemySpawned?.Invoke(ai);
 
-        // Track for clean releases later
         activeEnemiesToPools[enemy] = enemyPools[prefabId];
         
         enemiesSpawnedThisWave++;
@@ -142,7 +133,6 @@ public class WaveManager : MonoBehaviour
     {
         if (spawnPoints.Length == 0) return null;
 
-        // Compile a list of valid spawn points that are distant enough from the player
         List<Transform> validPoints = new List<Transform>();
         
         foreach(Transform point in spawnPoints)
@@ -158,7 +148,6 @@ public class WaveManager : MonoBehaviour
             return validPoints[Random.Range(0, validPoints.Count)];
         }
         
-        // Failsafe: Just pick the furthest one overall if all 20 points are technically too close
         Transform furthest = spawnPoints[0];
         float maxDist = -1f;
         foreach(Transform point in spawnPoints)
@@ -179,7 +168,7 @@ public class WaveManager : MonoBehaviour
             createFunc: () =>
             {
                 BaseEnemy instance = Instantiate(prefab);
-                instance.gameObject.SetActive(false); // Start inactive so we can position before enabling
+                instance.gameObject.SetActive(false);
                 return instance;
             },
             actionOnGet: (obj) => { /* SetActive is handled manually in SpawnRandomEnemyFromPool */ },
@@ -197,7 +186,6 @@ public class WaveManager : MonoBehaviour
     {
         activeEnemiesAlive--;
 
-        // Notify listeners before releasing so they can clean up their references
         EnemyAI ai = enemy.GetComponent<EnemyAI>();
         if (ai != null) OnEnemyDespawned?.Invoke(ai);
         

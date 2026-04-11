@@ -12,7 +12,7 @@ public class EnemyAI : MonoBehaviour
     private Transform playerTransform;
     private bool isFleeing = false;
     private float fleeUpdateTimer = 0f;
-    private const float FleeUpdateInterval = 0.3f; // Recalculate flee destination every 0.3s
+    private const float FleeUpdateInterval = 0.3f;
 
     private void Awake()
     {
@@ -76,25 +76,21 @@ public class EnemyAI : MonoBehaviour
 
     private void HandleFlee()
     {
-        // Throttle recalculation so we aren't hammering NavMesh.SamplePosition every frame
         fleeUpdateTimer -= Time.deltaTime;
         if (fleeUpdateTimer > 0f) return;
         fleeUpdateTimer = FleeUpdateInterval;
 
         agent.isStopped = false;
 
-        // Calculate flee target: project away from player by fleeDistance
         Vector3 awayFromPlayer = (transform.position - playerTransform.position).normalized;
         Vector3 rawFleeTarget = transform.position + awayFromPlayer * fleeDistance;
 
-        // Snap to nearest valid NavMesh position (handles walls/edges)
         if (NavMesh.SamplePosition(rawFleeTarget, out NavMeshHit hit, fleeDistance, NavMesh.AllAreas))
         {
             agent.SetDestination(hit.position);
         }
         else
         {
-            // Fallback: pick a point perpendicular if directly behind is blocked
             Vector3 perp = Vector3.Cross(awayFromPlayer, Vector3.up).normalized;
             Vector3 perpTarget = transform.position + perp * fleeDistance;
             if (NavMesh.SamplePosition(perpTarget, out NavMeshHit perpHit, fleeDistance, NavMesh.AllAreas))
@@ -103,14 +99,11 @@ public class EnemyAI : MonoBehaviour
             }
         }
     }
-
-    /// <summary>
-    /// Called by InversionManager to switch this enemy between chasing and fleeing.
-    /// </summary>
+    
     public void SetFleeing(bool flee)
     {
         isFleeing = flee;
-        fleeUpdateTimer = 0f; // Force an immediate flee calculation on next Update
+        fleeUpdateTimer = 0f;
 
         if (!flee)
         {

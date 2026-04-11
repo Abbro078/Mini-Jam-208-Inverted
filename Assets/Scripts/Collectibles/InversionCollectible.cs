@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Placed in the world by KillTracker when a kill threshold is reached.
-/// On player contact, triggers InversionManager.ActivateInversion() and self-destructs.
-/// </summary>
 public class InversionCollectible : MonoBehaviour
 {
     [Header("Animation")]
@@ -20,11 +16,9 @@ public class InversionCollectible : MonoBehaviour
 
     private void Update()
     {
-        // Bobbing up and down
         float newY = startPosition.y + Mathf.Sin(Time.time * bobSpeed) * bobHeight;
         transform.position = new Vector3(transform.position.x, newY, transform.position.z);
 
-        // Spinning
         transform.Rotate(Vector3.up, spinSpeed * Time.deltaTime, Space.World);
     }
 
