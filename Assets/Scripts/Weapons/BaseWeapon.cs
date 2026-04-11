@@ -7,6 +7,10 @@ public class BaseWeapon : MonoBehaviour
     [Header("Configuration")]
     public WeaponData weaponStats;
     public Transform firePoint;
+    
+    [Header("AI & Target Settings")]
+    public string targetTag = "Enemy";
+    public bool infiniteAmmo = false;
 
     protected int currentAmmo;
     protected bool isReloading;
@@ -58,7 +62,7 @@ public class BaseWeapon : MonoBehaviour
     {
         if (isReloading || Time.time < nextFireTime) return false;
 
-        if (currentAmmo <= 0)
+        if (!infiniteAmmo && currentAmmo <= 0)
         {
             StartCoroutine(ReloadRoutine());
             return false;
@@ -66,7 +70,9 @@ public class BaseWeapon : MonoBehaviour
 
         FireProjectile();
         
-        currentAmmo--;
+        if (!infiniteAmmo)
+            currentAmmo--;
+            
         nextFireTime = Time.time + weaponStats.fireRate;
         return true;
     }
@@ -77,7 +83,7 @@ public class BaseWeapon : MonoBehaviour
         
         Transform origin = firePoint != null ? firePoint : transform;
         p.transform.SetPositionAndRotation(origin.position, origin.rotation);
-        p.Initialize(weaponStats);
+        p.Initialize(weaponStats, targetTag);
     }
 
     public virtual void RequestReload()

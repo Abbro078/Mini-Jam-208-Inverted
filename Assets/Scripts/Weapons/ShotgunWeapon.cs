@@ -19,7 +19,7 @@ public class ShotgunWeapon : BaseWeapon
             float speedMult = Random.Range(1f - weaponStats.speedVariance, 1f + weaponStats.speedVariance);
 
             p.transform.SetPositionAndRotation(origin.position, origin.rotation * rotationOffset);
-            p.Initialize(weaponStats, speedMult);
+            p.Initialize(weaponStats, targetTag, speedMult);
         }
     }
 }
