@@ -1,0 +1,98 @@
+using UnityEngine;
+using UnityEngine.Pool;
+using System.Collections;
+
+public class BaseWeapon : MonoBehaviour
+{
+    [Header("Configuration")]
+    public WeaponData weaponStats;
+    public Transform firePoint;
+
+    protected int currentAmmo;
+    protected bool isReloading;
+    protected float nextFireTime;
+
+    protected IObjectPool<Projectile> projectilePool;
+
+    protected virtual void Start()
+    {
+        currentAmmo = weaponStats.maxAmmo;
+        
+        projectilePool = new ObjectPool<Projectile>(
+            CreateProjectile,
+            OnTakeFromPool,
+            OnReturnedToPool,
+            OnDestroyProjectile,
+            collectionCheck: false,
+            defaultCapacity: 20,
+            maxSize: 200
+        );
+    }
+
+    private Projectile CreateProjectile()
+    {
+        if (weaponStats.projectilePrefab == null)
+        {
+            Debug.LogError($"WeaponData {weaponStats.name} is missing a Projectile Prefab!");
+            return null;
+        }
+
+        GameObject obj = Instantiate(weaponStats.projectilePrefab);
+        Projectile p = obj.GetComponent<Projectile>();
+        if (p == null) p = obj.AddComponent<Projectile>();
+        
+        p.InitPoolCallbacks(ReleaseProjectile);
+        return p;
+    }
+
+    private void OnTakeFromPool(Projectile p) => p.gameObject.SetActive(true);
+    private void OnReturnedToPool(Projectile p) => p.gameObject.SetActive(false);
+    private void OnDestroyProjectile(Projectile p) => Destroy(p.gameObject);
+
+    private void ReleaseProjectile(Projectile p)
+    {
+        projectilePool.Release(p);
+    }
+
+    public virtual bool TryShoot()
+    {
+        if (isReloading || Time.time < nextFireTime) return false;
+
+        if (currentAmmo <= 0)
+        {
+            StartCoroutine(ReloadRoutine());
+            return false;
+        }
+
+        FireProjectile();
+        
+        currentAmmo--;
+        nextFireTime = Time.time + weaponStats.fireRate;
+        return true;
+    }
+
+    protected virtual void FireProjectile()
+    {
+        Projectile p = projectilePool.Get();
+        
+        Transform origin = firePoint != null ? firePoint : transform;
+        p.transform.SetPositionAndRotation(origin.position, origin.rotation);
+        p.Initialize(weaponStats);
+    }
+
+    public virtual void RequestReload()
+    {
+        if (!isReloading && currentAmmo < weaponStats.maxAmmo)
+        {
+            StartCoroutine(ReloadRoutine());
+        }
+    }
+
+    protected virtual IEnumerator ReloadRoutine()
+    {
+        isReloading = true;
+        yield return new WaitForSeconds(weaponStats.reloadTime);
+        currentAmmo = weaponStats.maxAmmo;
+        isReloading = false;
+    }
+}
