@@ -12,6 +12,9 @@ public class BaseWeapon : MonoBehaviour
     public string targetTag = "Enemy";
     public bool infiniteAmmo = false;
 
+    /// <summary>Fired every time this weapon successfully discharges a projectile.</summary>
+    public event System.Action OnFired;
+
     protected int currentAmmo;
     protected bool isReloading;
     protected float nextFireTime;
@@ -69,6 +72,7 @@ public class BaseWeapon : MonoBehaviour
         }
 
         FireProjectile();
+        OnFired?.Invoke();
         
         if (!infiniteAmmo)
             currentAmmo--;

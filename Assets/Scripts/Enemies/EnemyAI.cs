@@ -55,17 +55,27 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
+    private bool isInAttackStance = false;
+
+    /// <summary>True when the enemy is stopped and actively attacking the player.</summary>
+    public bool IsInAttackStance => isInAttackStance;
+
+    /// <summary>Current movement speed as reported by the NavMeshAgent (world units/sec).</summary>
+    public float Speed => agent.velocity.magnitude;
+
     private void HandleChase()
     {
         float distanceToPlayer = Vector3.Distance(transform.position, playerTransform.position);
 
         if (distanceToPlayer > baseEnemy.stats.stoppingDistance)
         {
+            isInAttackStance = false;
             agent.isStopped = false;
             agent.SetDestination(playerTransform.position);
         }
         else
         {
+            isInAttackStance = true;
             agent.isStopped = true;
             AimAtPlayer();
 

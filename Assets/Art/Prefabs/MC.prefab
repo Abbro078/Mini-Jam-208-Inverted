@@ -79,6 +79,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fe91efc8c6085ad40af779f081b42c12, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9170504294851522663}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fe91efc8c6085ad40af779f081b42c12, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3410346836972196781}
   m_SourcePrefab: {fileID: 100100000, guid: fe91efc8c6085ad40af779f081b42c12, type: 3}
 --- !u!1 &1067992165422297151 stripped
 GameObject:
@@ -107,3 +110,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!320 &3410346836972196781
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067992165422297151}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: d9728d04ff97ea648b0797d91232db49, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 1
+  m_InitialTime: 0
+  m_SceneBindings:
+  - key: {fileID: 1783334792969984765, guid: d9728d04ff97ea648b0797d91232db49, type: 2}
+    value: {fileID: 9170504294851522663}
+  m_ExposedReferences:
+    m_References: []
