@@ -18,6 +18,12 @@ public class BaseWeapon : MonoBehaviour
     protected int currentAmmo;
     protected bool isReloading;
     protected float nextFireTime;
+    protected float reloadProgress; // 0=start, 1=complete
+
+    public int CurrentAmmo      => currentAmmo;
+    public int MaxAmmo          => weaponStats != null ? weaponStats.maxAmmo : 0;
+    public bool IsReloading     => isReloading;
+    public float ReloadProgress => reloadProgress;
 
     protected IObjectPool<Projectile> projectilePool;
 
@@ -101,8 +107,18 @@ public class BaseWeapon : MonoBehaviour
     protected virtual IEnumerator ReloadRoutine()
     {
         isReloading = true;
-        yield return new WaitForSeconds(weaponStats.reloadTime);
+        reloadProgress = 0f;
+
+        float elapsed = 0f;
+        while (elapsed < weaponStats.reloadTime)
+        {
+            elapsed += Time.deltaTime;
+            reloadProgress = Mathf.Clamp01(elapsed / weaponStats.reloadTime);
+            yield return null;
+        }
+
         currentAmmo = weaponStats.maxAmmo;
+        reloadProgress = 0f;
         isReloading = false;
     }
 }

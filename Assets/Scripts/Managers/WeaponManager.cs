@@ -8,6 +8,8 @@ public class WeaponManager : MonoBehaviour
     private BaseWeapon currentWeapon;
 
     public BaseWeapon CurrentWeapon => currentWeapon;
+    /// <summary>Fired whenever the active weapon changes. Passes the newly equipped weapon.</summary>
+    public event System.Action<BaseWeapon> OnWeaponChanged;
 
     private void Start()
     {
@@ -32,6 +34,7 @@ public class WeaponManager : MonoBehaviour
         }
 
         currentWeapon = newWeapon;
+        OnWeaponChanged?.Invoke(currentWeapon);
         
         if (currentWeapon != null)
         {

@@ -10,6 +10,12 @@ public class BaseEnemy : MonoBehaviour, IDamageable
     protected float currentHealth;
     
     public static event Action<BaseEnemy> OnEnemyDied;
+    /// <summary>Fired on every hit with (currentHealth, maxHealth) values.</summary>
+    public event Action<float, float> OnHealthChanged;
+
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth     => stats != null ? stats.maxHealth : 1f;
+    public float HealthNormalized => MaxHealth > 0f ? Mathf.Clamp01(currentHealth / MaxHealth) : 0f;
 
     protected virtual void OnEnable()
     {
@@ -19,7 +25,9 @@ public class BaseEnemy : MonoBehaviour, IDamageable
 
     public virtual void TakeDamage(float damageAmount)
     {
-        currentHealth -= damageAmount;
+        currentHealth = Mathf.Max(currentHealth - damageAmount, 0f);
+        OnHealthChanged?.Invoke(currentHealth, MaxHealth);
+
         if (currentHealth <= 0)
         {
             Die();

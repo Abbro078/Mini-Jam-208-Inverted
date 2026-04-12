@@ -12,6 +12,8 @@ public class WeaponData : ScriptableObject
     
     [Header("Visuals")]
     public GameObject projectilePrefab;
+    [Tooltip("Displayed as the active weapon icon in the HUD.")]
+    public Sprite weaponIcon;
     
     [Header("Shotgun Specifics")]
     public int pelletCount = 1;

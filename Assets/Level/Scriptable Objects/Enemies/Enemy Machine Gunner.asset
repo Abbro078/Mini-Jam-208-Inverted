@@ -15,4 +15,4 @@ MonoBehaviour:
   enemyName: Machine Gunner
   maxHealth: 50
   moveSpeed: 3.5
-  stoppingDistance: 5
+  stoppingDistance: 20

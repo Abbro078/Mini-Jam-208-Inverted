@@ -15,4 +15,4 @@ MonoBehaviour:
   enemyName: Shotgunner
   maxHealth: 50
   moveSpeed: 3.5
-  stoppingDistance: 3
+  stoppingDistance: 12

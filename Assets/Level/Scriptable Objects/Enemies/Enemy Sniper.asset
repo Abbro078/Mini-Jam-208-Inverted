@@ -15,4 +15,4 @@ MonoBehaviour:
   enemyName: Sniper
   maxHealth: 80
   moveSpeed: 3.5
-  stoppingDistance: 20
+  stoppingDistance: 80
