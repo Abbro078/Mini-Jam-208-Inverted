@@ -448,6 +448,7 @@ GameObject:
   - component: {fileID: -6868683163047583690}
   - component: {fileID: -1367206390158352731}
   - component: {fileID: 2717381018477999731}
+  - component: {fileID: 3578798347772997612}
   m_Layer: 7
   m_Name: Enemy 3 Machine Gunner
   m_TagString: Enemy
@@ -464,7 +465,7 @@ Transform:
   m_GameObject: {fileID: 5067338844483621559}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.33971, y: 1, z: -12.30843}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 0.74999994, y: 0.74999994, z: 0.74999994}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -561,6 +562,8 @@ MonoBehaviour:
   bobHeight: 0.3
   bobSpeed: 2.5
   spinSpeed: 80
+  weaponCatchClip: {fileID: 0}
+  catchVolume: 1
 --- !u!114 &2717381018477999731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -577,6 +580,23 @@ MonoBehaviour:
   healthSlider: {fileID: 513241207581580739}
   offset: {x: 0, y: 5.1, z: 0}
   hideWhenFull: 1
+--- !u!114 &3578798347772997612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5067338844483621559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7cf28854a96b7b42abbf17700640f85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySFX
+  damagedClip: {fileID: 0}
+  deathClip: {fileID: 0}
+  damagedVolume: 0.85
+  deathVolume: 1
+  damageSoundCooldown: 0.1
 --- !u!1 &5294674544258795364
 GameObject:
   m_ObjectHideFlags: 0

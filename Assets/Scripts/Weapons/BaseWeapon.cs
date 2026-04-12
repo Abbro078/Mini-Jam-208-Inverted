@@ -12,8 +12,18 @@ public class BaseWeapon : MonoBehaviour
     public string targetTag = "Enemy";
     public bool infiniteAmmo = false;
 
+    [Header("Identity")]
+    [Tooltip("Set this on every weapon child of the player so WeaponManager can locate it by slot.")]
+    public WeaponSlot weaponSlot = WeaponSlot.Revolver;
+
     /// <summary>Fired every time this weapon successfully discharges a projectile.</summary>
     public event System.Action OnFired;
+    /// <summary>Fired when a reload begins.</summary>
+    public event System.Action OnReloadStarted;
+    /// <summary>Fired when a reload finishes and ammo is restored.</summary>
+    public event System.Action OnReloadCompleted;
+    /// <summary>Fired when the player attempts to shoot but the clip is empty (and not yet reloading).</summary>
+    public event System.Action OnTriedFireEmpty;
 
     protected int currentAmmo;
     protected bool isReloading;
@@ -73,6 +83,7 @@ public class BaseWeapon : MonoBehaviour
 
         if (!infiniteAmmo && currentAmmo <= 0)
         {
+            OnTriedFireEmpty?.Invoke();
             StartCoroutine(ReloadRoutine());
             return false;
         }
@@ -108,6 +119,7 @@ public class BaseWeapon : MonoBehaviour
     {
         isReloading = true;
         reloadProgress = 0f;
+        OnReloadStarted?.Invoke();
 
         float elapsed = 0f;
         while (elapsed < weaponStats.reloadTime)
@@ -120,5 +132,6 @@ public class BaseWeapon : MonoBehaviour
         currentAmmo = weaponStats.maxAmmo;
         reloadProgress = 0f;
         isReloading = false;
+        OnReloadCompleted?.Invoke();
     }
 }

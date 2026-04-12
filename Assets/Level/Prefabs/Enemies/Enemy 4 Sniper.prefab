@@ -280,6 +280,8 @@ GameObject:
   - component: {fileID: 3236835570058556968}
   - component: {fileID: 1884134523700601203}
   - component: {fileID: 1352227903918256475}
+  - component: {fileID: 7763454539405942603}
+  - component: {fileID: 5711395443843152148}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
@@ -396,6 +398,123 @@ MonoBehaviour:
   firePoint: {fileID: 2697475034992365021}
   targetTag: Player
   infiniteAmmo: 1
+  weaponSlot: 0
+--- !u!82 &7763454539405942603
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4043600226278932119}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!114 &5711395443843152148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4043600226278932119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87f424fc88e8b414d9eba9a712b29a5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSFX
+  shootClip: {fileID: 8300000, guid: ea1fb413e2c52974eb45f26f9d6e277f, type: 3}
+  shootVolume: 1
+  reloadStartClip: {fileID: 0}
+  reloadCompleteClip: {fileID: 0}
+  reloadVolume: 0.8
+  emptyClickClip: {fileID: 0}
+  emptyClickVolume: 0.6
 --- !u!1 &4213189904481526258
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,6 +531,7 @@ GameObject:
   - component: {fileID: -6586735591924083566}
   - component: {fileID: 7842614138590091312}
   - component: {fileID: 6007475935892709668}
+  - component: {fileID: -5296550715455193346}
   m_Layer: 7
   m_Name: Enemy 4 Sniper
   m_TagString: Enemy
@@ -428,7 +548,7 @@ Transform:
   m_GameObject: {fileID: 4213189904481526258}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -22.33971, y: 1, z: -12.30843}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 0.74999994, y: 0.74999994, z: 0.74999994}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -520,12 +640,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17a9780fec1264346a51fd0f96f9b7eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInversionBehavior
-  weaponRewardPrefab: {fileID: 7998594794846012332, guid: 2766e38c58a6cc341862d86b8932aed0, type: 3}
+  weaponRewardSlot: 2
   enemyVisualRoot: {fileID: 4393682276892107141}
   collectibleVisualRoot: {fileID: 363409359182857565}
   bobHeight: 0.3
   bobSpeed: 2.5
   spinSpeed: 80
+  weaponCatchClip: {fileID: 0}
+  catchVolume: 1
 --- !u!114 &7842614138590091312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -555,6 +677,23 @@ MonoBehaviour:
   healthSlider: {fileID: 2968236201098225306}
   offset: {x: 0, y: 5.1, z: 0}
   hideWhenFull: 1
+--- !u!114 &-5296550715455193346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4213189904481526258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7cf28854a96b7b42abbf17700640f85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySFX
+  damagedClip: {fileID: 8300000, guid: f3f0512917287b54f9280358b68f3d17, type: 3}
+  deathClip: {fileID: 8300000, guid: 50112b3324bc28640a83d5da26047ebb, type: 3}
+  damagedVolume: 0.85
+  deathVolume: 1
+  damageSoundCooldown: 0.1
 --- !u!1 &4734055358885559674
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,6 +1006,84 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1001 &24455498040267979
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1196700160161641884}
+    m_Modifications:
+    - target: {fileID: 5458242299661967263, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_Name
+      value: Sniper
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.19
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+--- !u!4 &6840676399574406301 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6825228138150690902, guid: 058c6062a2562cb45b61ab33d9b39266, type: 3}
+  m_PrefabInstance: {fileID: 24455498040267979}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1705983951588912374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -919,6 +1136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SniperBot
       objectReference: {fileID: 0}
+    - target: {fileID: 3122579612482932083, guid: e47ba470541a589498c39f66dc1e0b76, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -950,6 +1171,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6645397665037837204}
     m_Modifications:
+    - target: {fileID: 6774608334246696956, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
+      propertyPath: weaponSlots.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6774608334246696956, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
+      propertyPath: 'weaponSlots.Array.data[0]'
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7388502818048407258, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
       propertyPath: m_Name
       value: Wapon Collectable_1
@@ -998,9 +1227,15 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7154966144979974361, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
+    - {fileID: 7298194529454955437, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
+    - {fileID: 8247916319496748630, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8293839122696275483, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6840676399574406301}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 27532d839745aa54c8bc2ee8008ffdad, type: 3}
 --- !u!1 &363409359182857565 stripped

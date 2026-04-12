@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76538d338fe12c84a9f52124a8ac6ab1, type: 3}
   m_Name: Shotgun
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  damage: 7
-  projectileSpeed: 20
+  damage: 3
+  projectileSpeed: 40
   fireRate: 0.5
   maxAmmo: 2
   reloadTime: 1
   projectilePrefab: {fileID: 6933960089476257770, guid: a2c24768e1ce41c45beeda63cfd42165, type: 3}
+  weaponIcon: {fileID: 0}
   pelletCount: 20
   spreadAngle: 20.5
   speedVariance: 0.5

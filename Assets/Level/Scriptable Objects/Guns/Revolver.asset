@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: Revolver
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   damage: 10
-  projectileSpeed: 20
+  projectileSpeed: 40
   fireRate: 0.2
   maxAmmo: 6
   reloadTime: 1.5
   projectilePrefab: {fileID: 6933960089476257770, guid: a2c24768e1ce41c45beeda63cfd42165, type: 3}
+  weaponIcon: {fileID: 0}
   pelletCount: 1
   spreadAngle: 0
+  speedVariance: 0.3

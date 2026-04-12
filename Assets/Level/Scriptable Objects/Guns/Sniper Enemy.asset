@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Sniper Enemy
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   damage: 20
-  projectileSpeed: 50
+  projectileSpeed: 80
   fireRate: 3
   maxAmmo: 10
   reloadTime: 1.2
   projectilePrefab: {fileID: 6933960089476257770, guid: a2c24768e1ce41c45beeda63cfd42165, type: 3}
+  weaponIcon: {fileID: 0}
   pelletCount: 1
   spreadAngle: 0
   speedVariance: 0.3

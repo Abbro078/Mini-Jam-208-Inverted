@@ -1,10 +1,15 @@
 using UnityEngine;
 
+/// <summary>
+/// A world collectible that grants the player one of the configured weapon slots on pickup.
+/// Uses WeaponManager.EquipWeapon(WeaponSlot) — no Instantiate, preserves SkinnedMesh bindings.
+/// Despawns after a configurable lifetime if not collected.
+/// </summary>
 public class WeaponPickup : MonoBehaviour
 {
-    [Header("Weapon Options (assign 3 non-default weapon prefabs)")]
-    [Tooltip("The BaseWeapon prefabs the player can receive — one is chosen at random each time.")]
-    public BaseWeapon[] weaponPrefabs = new BaseWeapon[3];
+    [Header("Weapon Slots (non-default options)")]
+    [Tooltip("One slot is chosen at random on spawn. Must match a weapon registered in WeaponManager.")]
+    public WeaponSlot[] weaponSlots = { WeaponSlot.Shotgun, WeaponSlot.Sniper, WeaponSlot.MachineGun };
 
     [Header("Lifetime")]
     [Tooltip("Seconds before this pickup despawns if not collected.")]
@@ -12,17 +17,23 @@ public class WeaponPickup : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private float bobHeight = 0.25f;
-    [SerializeField] private float bobSpeed = 2.2f;
+    [SerializeField] private float bobSpeed  = 2.2f;
     [SerializeField] private float spinSpeed = 75f;
 
     private Vector3 startPosition;
-    private BaseWeapon selectedWeapon;
+    private WeaponSlot selectedSlot;
+    private bool slotChosen = false;
 
     private void Start()
     {
         startPosition = transform.position;
 
-        selectedWeapon = PickRandomWeapon();
+        // Pick a random slot once and lock it for the lifetime of this pickup
+        if (weaponSlots != null && weaponSlots.Length > 0)
+        {
+            selectedSlot = weaponSlots[Random.Range(0, weaponSlots.Length)];
+            slotChosen = true;
+        }
 
         Destroy(gameObject, lifetime);
     }
@@ -31,7 +42,6 @@ public class WeaponPickup : MonoBehaviour
     {
         float newY = startPosition.y + Mathf.Sin(Time.time * bobSpeed) * bobHeight;
         transform.position = new Vector3(transform.position.x, newY, transform.position.z);
-
         transform.Rotate(Vector3.up, spinSpeed * Time.deltaTime, Space.World);
     }
 
@@ -39,9 +49,9 @@ public class WeaponPickup : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        if (selectedWeapon == null)
+        if (!slotChosen)
         {
-            Debug.LogWarning("WeaponPickup: no valid weapon assigned — check weaponPrefabs array.");
+            Debug.LogWarning("WeaponPickup: no weapon slots configured.");
             Destroy(gameObject);
             return;
         }
@@ -49,26 +59,8 @@ public class WeaponPickup : MonoBehaviour
         WeaponManager wm = other.GetComponentInParent<WeaponManager>();
         if (wm == null) wm = FindFirstObjectByType<WeaponManager>();
 
-        if (wm != null)
-        {
-            BaseWeapon instance = Instantiate(selectedWeapon, other.transform);
-            instance.gameObject.SetActive(false); 
-            wm.EquipWeapon(instance);
-        }
+        wm?.EquipWeapon(selectedSlot); // Toggle SetActive only — no Instantiate
 
         Destroy(gameObject);
-    }
-
-    private BaseWeapon PickRandomWeapon()
-    {
-        if (weaponPrefabs == null || weaponPrefabs.Length == 0) return null;
-
-        System.Collections.Generic.List<BaseWeapon> valid = new();
-        foreach (BaseWeapon wp in weaponPrefabs)
-            if (wp != null) valid.Add(wp);
-
-        if (valid.Count == 0) return null;
-
-        return valid[Random.Range(0, valid.Count)];
     }
 }

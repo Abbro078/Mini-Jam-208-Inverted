@@ -69,18 +69,10 @@ public class InversionManager : MonoBehaviour
         timerCoroutine = StartCoroutine(InversionCountdown());
     }
     
-    public void OnEnemyCaught(BaseWeapon weaponRewardPrefab, BaseEnemy baseEnemy)
+    public void OnEnemyCaught(WeaponSlot weaponSlot, BaseEnemy baseEnemy)
     {
-        if (weaponRewardPrefab != null)
-        {
-            WeaponManager wm = FindFirstObjectByType<WeaponManager>();
-            if (wm != null)
-            {
-                BaseWeapon instance = Instantiate(weaponRewardPrefab, wm.transform);
-                instance.gameObject.SetActive(false); 
-                wm.EquipWeapon(instance);
-            }
-        }
+        WeaponManager wm = FindFirstObjectByType<WeaponManager>();
+        wm?.EquipWeapon(weaponSlot);
 
         DeactivateInversion();
         baseEnemy.InvokeDie();

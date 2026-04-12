@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Shotgunner
   maxHealth: 50
-  moveSpeed: 3.5
+  moveSpeed: 12
   stoppingDistance: 12

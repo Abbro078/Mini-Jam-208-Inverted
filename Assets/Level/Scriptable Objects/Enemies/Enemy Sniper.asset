@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Sniper
   maxHealth: 80
-  moveSpeed: 3.5
+  moveSpeed: 10
   stoppingDistance: 80

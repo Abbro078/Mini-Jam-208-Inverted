@@ -5,8 +5,8 @@ using UnityEngine;
 public class EnemyInversionBehavior : MonoBehaviour
 {
     [Header("Weapon Reward")]
-    [Tooltip("The BaseWeapon prefab this enemy type grants when caught. Assign per enemy prefab in Inspector.")]
-    public BaseWeapon weaponRewardPrefab;
+    [Tooltip("Which player weapon slot this enemy type grants when caught. Must match a weapon registered in WeaponManager.")]
+    public WeaponSlot weaponRewardSlot = WeaponSlot.Shotgun;
 
     [Header("Visuals")]
     [Tooltip("The enemy's normal visual root — hidden while transformed.")]
@@ -19,6 +19,11 @@ public class EnemyInversionBehavior : MonoBehaviour
     [SerializeField] private float bobHeight = 0.3f;
     [SerializeField] private float bobSpeed  = 2.5f;
     [SerializeField] private float spinSpeed = 80f;
+
+    [Header("SFX")]
+    [Tooltip("Sound played when the player catches this fleeing enemy.")]
+    [SerializeField] private AudioClip weaponCatchClip;
+    [Range(0f, 1f)] [SerializeField] private float catchVolume = 1f;
 
     private EnemyAI enemyAI;
     private BaseEnemy baseEnemy;
@@ -72,8 +77,9 @@ public class EnemyInversionBehavior : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         if (InversionManager.Instance == null || !InversionManager.Instance.IsInverted) return;
 
-        ExitInversionMode();
+        AudioManager.Instance?.PlaySFX(weaponCatchClip, catchVolume);
 
-        InversionManager.Instance.OnEnemyCaught(weaponRewardPrefab, baseEnemy);
+        ExitInversionMode();
+        InversionManager.Instance.OnEnemyCaught(weaponRewardSlot, baseEnemy);
     }
 }

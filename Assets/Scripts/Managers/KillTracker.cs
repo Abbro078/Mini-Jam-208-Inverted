@@ -13,6 +13,7 @@ public class KillTracker : MonoBehaviour
 
     private int totalKills = 0;
     private int killsSinceLastSpawn = 0;
+    private Vector3 lastDeathPosition;
 
     /// <summary>0‒1 fraction toward the next inversion collectible.</summary>
     public float KillProgress => killThreshold > 0 ? Mathf.Clamp01((float)killsSinceLastSpawn / killThreshold) : 0f;
@@ -35,6 +36,7 @@ public class KillTracker : MonoBehaviour
         if (InversionManager.Instance != null && InversionManager.Instance.IsInverted)
             return;
 
+        lastDeathPosition = enemy.transform.position;
         totalKills++;
         killsSinceLastSpawn++;
 
@@ -53,14 +55,8 @@ public class KillTracker : MonoBehaviour
             return;
         }
 
-        WaveManager wm = FindFirstObjectByType<WaveManager>();
-        Transform spawnPoint = wm != null ? wm.GetValidSpawnPoint() : null;
+        Instantiate(inversionCollectiblePrefab, lastDeathPosition, Quaternion.identity);
 
-        Vector3 spawnPos = spawnPoint != null ? spawnPoint.position : Vector3.zero;
-
-        Instantiate(inversionCollectiblePrefab, spawnPos, Quaternion.identity);
-
-        // Notify the HUD to show the 'search the map' popup
         OnThresholdReached?.Invoke();
     }
 
