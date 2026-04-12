@@ -7,12 +7,12 @@ public class InversionManager : MonoBehaviour
     public static InversionManager Instance { get; private set; }
 
     [Header("Shader")]
-    [Tooltip("How long (seconds) the _Radius animates from 0 to 1 on activation.")]
+    [Tooltip("Seconds for _Radius to animate from 0→1 on activation (and 1→0 on deactivation).")]
     public float shaderAnimDuration = 0.8f;
 
     [Header("Inversion Timer")]
-    [Tooltip("How many seconds enemies stay inverted before auto-reverting if no weapon is picked up.")]
-    public float inversionDuration = 10f;
+    [Tooltip("How long enemies stay transformed. Catching one ends this early for everyone.")]
+    public float inversionDuration = 12f;
 
     public bool IsInverted { get; private set; } = false;
 
@@ -21,7 +21,7 @@ public class InversionManager : MonoBehaviour
     private Coroutine shaderCoroutine;
     private Coroutine timerCoroutine;
 
-    private static readonly int ShaderRadiusProperty = Shader.PropertyToID("_Radius");
+    private static readonly int ShaderRadiusID = Shader.PropertyToID("_Radius");
 
     private void Awake()
     {
@@ -47,35 +47,43 @@ public class InversionManager : MonoBehaviour
             liveEnemies.Add(ai);
 
         if (IsInverted)
-        {
-            ai.SetFleeing(true);
-            EnemyInversionBehavior inv = ai.GetComponent<EnemyInversionBehavior>();
-            if (inv != null) inv.enabled = true;
-        }
+            TransformEnemy(ai);
     }
 
     private void UnregisterEnemy(EnemyAI ai)
     {
         liveEnemies.Remove(ai);
     }
-
+    
     public void ActivateInversion()
     {
         if (IsInverted) return;
         IsInverted = true;
 
-        if (shaderCoroutine != null) StopCoroutine(shaderCoroutine);
-        shaderCoroutine = StartCoroutine(AnimateRadius(0f, 1f, shaderAnimDuration));
+        InvertCircleController.Instance.TriggerInvert(); 
 
         foreach (EnemyAI ai in liveEnemies)
-        {
-            ai.SetFleeing(true);
-            EnemyInversionBehavior inv = ai.GetComponent<EnemyInversionBehavior>();
-            if (inv != null) inv.enabled = true;
-        }
+            TransformEnemy(ai);
 
         if (timerCoroutine != null) StopCoroutine(timerCoroutine);
         timerCoroutine = StartCoroutine(InversionCountdown());
+    }
+    
+    public void OnEnemyCaught(BaseWeapon weaponRewardPrefab, BaseEnemy baseEnemy)
+    {
+        if (weaponRewardPrefab != null)
+        {
+            WeaponManager wm = FindFirstObjectByType<WeaponManager>();
+            if (wm != null)
+            {
+                BaseWeapon instance = Instantiate(weaponRewardPrefab, wm.transform);
+                instance.gameObject.SetActive(false); 
+                wm.EquipWeapon(instance);
+            }
+        }
+
+        DeactivateInversion();
+        baseEnemy.InvokeDie();
     }
 
     public void DeactivateInversion()
@@ -85,48 +93,43 @@ public class InversionManager : MonoBehaviour
 
         if (timerCoroutine != null) { StopCoroutine(timerCoroutine); timerCoroutine = null; }
 
-        if (shaderCoroutine != null) StopCoroutine(shaderCoroutine);
-        shaderCoroutine = StartCoroutine(AnimateRadius(1f, 0f, shaderAnimDuration));
+        InvertCircleController.Instance.RemoveInvert();
 
         foreach (EnemyAI ai in liveEnemies)
-        {
-            ai.SetFleeing(false);
-            EnemyInversionBehavior inv = ai.GetComponent<EnemyInversionBehavior>();
-            if (inv != null) inv.enabled = false;
-        }
-    }
-
-    public void OnWeaponCollected(BaseWeapon weapon, EnemyAI sourceEnemy)
-    {
-        WeaponManager wm = FindFirstObjectByType<WeaponManager>();
-        if (wm != null && weapon != null)
-            wm.EquipWeapon(weapon);
-
-        sourceEnemy.SetFleeing(false);
-        EnemyInversionBehavior inv = sourceEnemy.GetComponent<EnemyInversionBehavior>();
-        if (inv != null) inv.enabled = false;
-
-        DeactivateInversion();
+            RevertEnemy(ai);
     }
     
+    private void TransformEnemy(EnemyAI ai)
+    {
+        ai.SetFleeing(true);
 
+        EnemyInversionBehavior inv = ai.GetComponent<EnemyInversionBehavior>();
+        if (inv != null) inv.EnterInversionMode();
+    }
+
+    private void RevertEnemy(EnemyAI ai)
+    {
+        ai.SetFleeing(false);
+
+        EnemyInversionBehavior inv = ai.GetComponent<EnemyInversionBehavior>();
+        if (inv != null) inv.ExitInversionMode();
+    }
+    
     private IEnumerator AnimateRadius(float from, float to, float duration)
     {
         float elapsed = 0f;
         while (elapsed < duration)
         {
+            Shader.SetGlobalFloat(ShaderRadiusID, Mathf.Lerp(from, to, elapsed / duration));
             elapsed += Time.deltaTime;
-            float radius = Mathf.Lerp(from, to, elapsed / duration);
-            Shader.SetGlobalFloat(ShaderRadiusProperty, radius);
             yield return null;
         }
-        Shader.SetGlobalFloat(ShaderRadiusProperty, to);
+        Shader.SetGlobalFloat(ShaderRadiusID, to);
     }
 
     private IEnumerator InversionCountdown()
     {
         yield return new WaitForSeconds(inversionDuration);
-        // Timer expired — revert without a weapon pickup
         DeactivateInversion();
     }
 }

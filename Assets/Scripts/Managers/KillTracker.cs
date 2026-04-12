@@ -14,30 +14,20 @@ public class KillTracker : MonoBehaviour
     private int totalKills = 0;
     private int killsSinceLastSpawn = 0;
 
-    private Vector3 lastDeathPosition;
-
     private void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
         Instance = this;
     }
 
-    private void OnEnable()
-    {
-        BaseEnemy.OnEnemyDied += HandleEnemyKilled;
-    }
-
-    private void OnDisable()
-    {
-        BaseEnemy.OnEnemyDied -= HandleEnemyKilled;
-    }
+    private void OnEnable()  => BaseEnemy.OnEnemyDied += HandleEnemyKilled;
+    private void OnDisable() => BaseEnemy.OnEnemyDied -= HandleEnemyKilled;
 
     private void HandleEnemyKilled(BaseEnemy enemy)
     {
         if (InversionManager.Instance != null && InversionManager.Instance.IsInverted)
             return;
 
-        lastDeathPosition = enemy.transform.position;
         totalKills++;
         killsSinceLastSpawn++;
 
@@ -56,7 +46,14 @@ public class KillTracker : MonoBehaviour
             return;
         }
 
-        Instantiate(inversionCollectiblePrefab, lastDeathPosition, Quaternion.identity);
+        WaveManager wm = FindFirstObjectByType<WaveManager>();
+        Transform spawnPoint = wm != null ? wm.GetValidSpawnPoint() : null;
+
+        Vector3 spawnPos = spawnPoint != null
+            ? spawnPoint.position
+            : Vector3.zero;
+
+        Instantiate(inversionCollectiblePrefab, spawnPos, Quaternion.identity);
     }
 
     public int TotalKills => totalKills;

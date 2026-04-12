@@ -9,6 +9,13 @@ public class InvertCircleController : MonoBehaviour
     private float targetRadius = 0f;
     private float currentRadius = 0f;
 
+    public static InvertCircleController Instance { get; private set; }
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+    
     void Start()
     {
         Shader.SetGlobalFloat("_Radius", 0f);

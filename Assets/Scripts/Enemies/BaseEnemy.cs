@@ -34,4 +34,9 @@ public class BaseEnemy : MonoBehaviour, IDamageable
             // Optional fallback
         }
     }
+
+    public void InvokeDie()
+    {
+        Die();
+    }
 }

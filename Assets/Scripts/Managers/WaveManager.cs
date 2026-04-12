@@ -129,7 +129,7 @@ public class WaveManager : MonoBehaviour
         activeEnemiesAlive++;
     }
 
-    private Transform GetValidSpawnPoint()
+    public Transform GetValidSpawnPoint()
     {
         if (spawnPoints.Length == 0) return null;
 
