@@ -45,9 +45,9 @@ public class PlayerAnimator : MonoBehaviour
     public enum WeaponAnimIndex
     {
         Revolver   = 0,
-        Shotgun    = 1,
+        Shotgun    = 3,
         Sniper     = 2,
-        MachineGun = 3,
+        MachineGun = 1,
     }
 
     [Header("Dependencies")]

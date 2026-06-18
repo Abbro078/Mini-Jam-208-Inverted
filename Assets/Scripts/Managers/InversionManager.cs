@@ -41,6 +41,14 @@ public class InversionManager : MonoBehaviour
         WaveManager.OnEnemyDespawned -= UnregisterEnemy;
     }
 
+    private void OnDestroy()
+    {
+        // Hard-reset the global shader property so the inversion effect never
+        // bleeds into the Main Menu or any other scene after this one unloads.
+        Shader.SetGlobalFloat(ShaderRadiusID, 0f);
+        IsInverted = false;
+    }
+
     private void RegisterEnemy(EnemyAI ai)
     {
         if (!liveEnemies.Contains(ai))

@@ -18,7 +18,7 @@ MonoBehaviour:
   maxAmmo: 30
   reloadTime: 1
   projectilePrefab: {fileID: 6933960089476257770, guid: a2c24768e1ce41c45beeda63cfd42165, type: 3}
-  weaponIcon: {fileID: 0}
+  weaponIcon: {fileID: 1795388295, guid: 32377e98c5f5472478f49c8909a7c66a, type: 3}
   pelletCount: 1
   spreadAngle: 0
   speedVariance: 0.3
